@@ -34,15 +34,50 @@ The maximum possible groupings of adjacent ones are already shown in the figure.
 
 **Procedure**
 
-/* write all the steps invloved */
+1. Write the Verilog code for the SR Flip-Flop and save the file with the .v extension.
+2. Compile the program in Quartus II and check for errors.
+3. Create a waveform file, apply clock, S and R input signals, and save it.
+4. Run functional simulation and observe the output waveforms Q and Qbar.
 
 **PROGRAM**
 
-/* Program for flipflops and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
-*/
+~~~
+
+module exp6 (
+    input clk,
+    input S,
+    input R,
+    output reg Q,
+    output Qbar
+);
+
+assign Qbar = ~Q;
+
+always @(posedge clk)
+begin
+    case ({S, R})
+        2'b00: Q <= Q;      // Hold
+        2'b01: Q <= 1'b0;   // Reset
+        2'b10: Q <= 1'b1;   // Set
+        2'b11: Q <= 1'bx;   // Invalid
+    endcase
+end
+
+endmodule
+
+~~~
 
 **RTL LOGIC FOR FLIPFLOPS**
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/587ef080-29c9-4cb9-803f-802c0f0aa11a" />
+
+
 **TIMING DIGRAMS FOR FLIP FLOPS**
 
+<img width="1187" height="630" alt="image" src="https://github.com/user-attachments/assets/74373935-6eea-487d-b230-ab59129b1e12" />
+
+
+
 **RESULTS**
+
+Thus, the program executed successfully
